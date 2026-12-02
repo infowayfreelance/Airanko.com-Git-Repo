@@ -2,43 +2,42 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, Zap } from 'lucide-react'
 import Navbar from '@/components/navbar'
-import ToolSchema from '@/components/ToolSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import BulkImageResizerTool from '@/components/bulk-image-resizer/bulk-image-resizer-tool'
-import BulkImageResizerSeoSections from '@/components/bulk-image-resizer-seo-sections'
+import BulkImageResizerSeoSections, { bulkImageFaqs } from '@/components/bulk-image-resizer-seo-sections'
 import { CookieSettingsLink } from '@/components/cookie-consent/cookie-settings-link'
 
 export const metadata: Metadata = {
-  title: 'Free Bulk Image Resizer, Compressor & Converter Tool | AI Ranko',
+  title: "Bulk Image Resizer: Resize & Convert Images Free | Ai Ranko",
   description:
-    'Use AI Ranko\'s free bulk image resizer & converter to optimize multiple images at once. No signup, no watermark, and secure browser processing.',
+    "Resize, compress and convert many images at once, free, in your browser. Batch percentage scaling and per-image sizes. No signup, no watermark.",
   keywords:
     'bulk image resizer, bulk image converter, batch image resize, resize multiple images, compress images in bulk, convert images online, bulk webp converter',
   alternates: {
     canonical: 'https://airanko.com/tools/bulk-image-resizer',
   },
   openGraph: {
-    title: 'Free Bulk Image Resizer, Compressor & Converter Tool | AI Ranko',
+    title: "Bulk Image Resizer: Resize & Convert Images Free | Ai Ranko",
     description:
-      'Resize, compress, and convert multiple images at once with AI Ranko\'s free bulk image tool. JPG, PNG, WebP, GIF, and BMP support. No signup, no watermark.',
+    "Resize, compress and convert many images at once, free, in your browser. Batch percentage scaling and per-image sizes. No signup, no watermark.",
     url: 'https://airanko.com/tools/bulk-image-resizer',
-    siteName: 'AI Ranko',
+    siteName: 'Ai Ranko',
     images: [
       {
         url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20Resizer%20and%20converter%20tool%20open%20graph-airanko-fRSh9KtchB104ghNi32hTIxcT2OE87.webp',
         width: 1200,
         height: 630,
-        alt: 'Free Bulk Image Resizer, Compressor & Converter — AI Ranko',
+        alt: 'Free Bulk Image Resizer, Compressor & Converter — Ai Ranko',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_GB',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Bulk Image Resizer, Compressor & Converter Tool | AI Ranko',
+    title: "Bulk Image Resizer: Resize & Convert Images Free | Ai Ranko",
     description:
-      'Resize, compress, and convert multiple images at once with AI Ranko\'s free bulk image tool. JPG, PNG, WebP, GIF, BMP. No signup, no watermark.',
+    "Resize, compress and convert many images at once, free, in your browser. Batch percentage scaling and per-image sizes. No signup, no watermark.",
     images: [
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20Resizer%20and%20converter%20tool%20open%20graph-airanko-fRSh9KtchB104ghNi32hTIxcT2OE87.webp',
     ],
@@ -46,82 +45,43 @@ export const metadata: Metadata = {
 }
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Free Bulk Image Resizer, Compressor & Converter',
-  description:
-    'Resize, compress, and convert multiple images at once with AI Ranko\'s free online bulk image tool. Supports JPG, PNG, WebP, GIF, and BMP. Fast browser-based processing with no signup, no watermark, and no quality loss.',
-  url: 'https://airanko.com/tools/bulk-image-resizer',
-  applicationCategory: 'MultimediaApplication',
-  operatingSystem: 'All',
-  browserRequirements: 'Requires JavaScript. Works in modern browsers.',
-  featureList: [
-    'Bulk image resizing',
-    'Batch image conversion to JPG, PNG, WebP, GIF, BMP',
-    'Bulk image compression',
-    'WebP support for SEO and web optimization',
-    'Maintain image quality during batch processing',
-    'Fast browser-based processing',
-    'Privacy protection — no server upload',
-    'Download all optimized images together',
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://airanko.com/tools/bulk-image-resizer#app",
+  "name": "Bulk Image Resizer & Converter",
+  "url": "https://airanko.com/tools/bulk-image-resizer",
+  "description": "Resize, compress and convert multiple images at once in the browser, with global percentage, format and quality settings or per-image dimensions. No signup and no watermark.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Works in modern browsers.",
+  "isAccessibleForFree": true,
+  "featureList": [
+    "Resize a batch by percentage",
+    "Per-image size and format settings",
+    "Convert to PNG, JPEG or WebP; GIF option depends on browser canvas encoding",
+    "JPEG and WebP quality setting",
+    "Download All saves separate files; individual downloads also available",
+    "Editable output filenames",
+    "Processing in the browser"
   ],
-  creator: {
-    '@type': 'Organization',
-    name: 'AI Ranko',
-    url: 'https://airanko.com',
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
   },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  "provider": {
+    "@id": "https://airanko.com/#organization"
+  }
 }
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is a bulk image resizer & converter?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'A bulk image resizer & converter helps you resize, compress, and convert multiple images at the same time. It saves time by processing all selected images together instead of editing them one by one. AI Ranko supports JPG, PNG, WebP, GIF, and BMP formats.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is the bulk image resizer free to use?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. AI Ranko\'s bulk image resizer & converter is completely free with no signup, no watermark, and no hidden limits.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Are my images uploaded to a server?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. All processing happens directly in your browser, so your images stay private and are never uploaded to a server.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Which image formats are supported?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You can resize and convert images between JPG, PNG, WebP, GIF, and BMP formats.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I convert images to WebP in bulk?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. AI Ranko supports bulk WebP conversion, which is ideal for modern SEO and faster website performance.',
-      },
-    },
-  ],
+  '@id': 'https://airanko.com/tools/bulk-image-resizer#faq',
+  mainEntity: bulkImageFaqs.map(({ q, a }) => ({
+    '@type': 'Question', name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export default function BulkImageResizerPage() {
@@ -135,7 +95,6 @@ export default function BulkImageResizerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />      <Navbar />
-      <ToolSchema name="Bulk Image Resizer" slug="bulk-image-resizer" description="Process unlimited images at once with global or per-image settings. 100% in-browser, files never leave your device." />
       <BreadcrumbSchema items={[{ name: 'Tools', href: '/#tools' }, { name: 'Bulk Image Resizer', href: '/tools/bulk-image-resizer' }]} />
 
       {/* Breadcrumb */}

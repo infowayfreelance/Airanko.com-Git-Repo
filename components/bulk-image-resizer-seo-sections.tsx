@@ -19,8 +19,6 @@ import {
   Palette,
   Monitor,
   CheckCircle2,
-  X,
-  Check,
   FileType2,
 } from 'lucide-react'
 
@@ -37,7 +35,7 @@ const features = [
   {
     icon: FileImage,
     title: 'Batch Image Conversion',
-    desc: 'Convert images between JPG, PNG, WebP, GIF, and BMP formats instantly.',
+    desc: 'Convert images to PNG, JPEG or WebP in one run. GIF is offered but depends on browser canvas encoding.',
   },
   {
     icon: Minimize2,
@@ -47,27 +45,27 @@ const features = [
   {
     icon: Globe,
     title: 'WebP Support',
-    desc: 'Convert images to WebP for modern SEO and web optimization.',
+    desc: 'Convert images to WebP for website images.',
   },
   {
     icon: Sparkles,
-    title: 'Maintain Image Quality',
-    desc: 'Resize and compress images while keeping them clear and sharp.',
+    title: 'Quality Control',
+    desc: 'Choose a JPEG or WebP quality setting to balance file size and clarity, then check the result.',
   },
   {
     icon: Zap,
-    title: 'Fast Browser Processing',
+    title: 'Browser Processing',
     desc: 'Process images directly in your browser without installing software.',
   },
   {
     icon: ShieldCheck,
     title: 'Privacy Protection',
-    desc: 'Your images stay secure because files are not uploaded to servers.',
+    desc: 'Images are processed in your browser.',
   },
   {
     icon: FileType2,
     title: 'Multiple Format Support',
-    desc: 'Supports popular image formats including JPG, PNG, WebP, GIF, and BMP.',
+    desc: 'Accepts browser-decodable images including PNG, JPEG, WebP, GIF and BMP. Animation is not preserved.',
   },
 ]
 
@@ -77,26 +75,26 @@ const steps = [
   {
     icon: Upload,
     step: '01',
-    title: 'Upload Your Images',
-    desc: 'Select and upload multiple images from your device in supported formats.',
+    title: 'Add Your Images',
+    desc: 'Select multiple images from your device in supported formats. They are read locally, not uploaded.',
   },
   {
     icon: SlidersHorizontal,
     step: '02',
     title: 'Choose Resize Settings',
-    desc: 'Set custom dimensions, resize percentage, or compression preferences easily.',
+    desc: 'Set the global resize percentage, format and quality, or enter dimensions in each image’s settings.',
   },
   {
     icon: FileImage,
     step: '03',
     title: 'Select Output Format',
-    desc: 'Convert your images to JPG, PNG, WebP, GIF, or BMP formats instantly.',
+    desc: 'Select PNG, JPEG or WebP in the formats listed above. Check browser support before choosing GIF.',
   },
   {
     icon: Download,
     step: '04',
-    title: 'Download Optimized Images',
-    desc: 'Download all resized and converted images together in seconds.',
+    title: 'Download Optimised Images',
+    desc: 'Download All saves separate files, not a ZIP. Check filenames and allow multiple downloads if your browser asks.',
   },
 ]
 
@@ -105,23 +103,23 @@ const steps = [
 const useCases = [
   {
     icon: Monitor,
-    title: 'Website Optimization',
+    title: 'Website Optimisation',
     desc: 'Resize and compress website images for faster loading and better user experience.',
   },
   {
     icon: ShoppingBag,
     title: 'Ecommerce Product Images',
-    desc: 'Optimize product photos for online stores without losing image quality.',
+    desc: 'Prepare product photos for online stores at one consistent size using per-image dimensions.',
   },
   {
     icon: PenSquare,
     title: 'Blog Images',
-    desc: 'Convert and resize blog images to improve SEO and page performance.',
+    desc: 'Convert and resize blog images to the width your blog layout uses.',
   },
   {
     icon: Share2,
     title: 'Social Media Posts',
-    desc: 'Create perfectly sized images for Instagram, Facebook, LinkedIn, and other platforms.',
+    desc: 'Resize images for Instagram, Facebook, LinkedIn and other platforms.',
   },
   {
     icon: Palette,
@@ -140,8 +138,8 @@ const seoBenefits = [
   },
   {
     icon: Activity,
-    title: 'Better Core Web Vitals',
-    desc: 'Optimized images improve important Google performance metrics and page experience.',
+    title: 'Page Loading',
+    desc: 'Smaller images can help pages load faster, one of the things page experience reports measure.',
   },
   {
     icon: Database,
@@ -151,68 +149,85 @@ const seoBenefits = [
   {
     icon: Smile,
     title: 'Improved User Experience',
-    desc: 'Fast-loading images keep visitors engaged and reduce bounce rates.',
+    desc: 'Smaller images help visitors see your content sooner.',
   },
 ]
-
-// ─── Section: Comparison ────────────────────────────────────────────────────
-
-const comparisonRows: {
-  feature: string
-  airanko: boolean | string
-  bulkResize: boolean | string
-  imageResizer: boolean | string
-}[] = [
-  { feature: 'Free to use', airanko: true, bulkResize: true, imageResizer: 'Limited' },
-  { feature: 'No signup required', airanko: true, bulkResize: true, imageResizer: true },
-  { feature: 'Bulk image resizing', airanko: true, bulkResize: true, imageResizer: true },
-  { feature: 'Bulk image conversion', airanko: true, bulkResize: false, imageResizer: 'Partial' },
-  { feature: 'Image compression', airanko: true, bulkResize: false, imageResizer: true },
-  { feature: 'WebP support', airanko: true, bulkResize: 'Partial', imageResizer: false },
-  { feature: 'Batch processing', airanko: true, bulkResize: true, imageResizer: 'Paid only' },
-  { feature: 'Social media presets', airanko: true, bulkResize: false, imageResizer: false },
-  { feature: 'Maintain image quality', airanko: true, bulkResize: 'Partial', imageResizer: true },
-  { feature: 'Fast browser processing', airanko: true, bulkResize: true, imageResizer: true },
-  { feature: 'Privacy — no server upload', airanko: true, bulkResize: true, imageResizer: false },
-  { feature: 'Multiple image formats', airanko: true, bulkResize: 'Limited', imageResizer: 'Partial' },
-  { feature: 'No watermark', airanko: true, bulkResize: true, imageResizer: 'Paid only' },
-  { feature: 'Works on all devices', airanko: true, bulkResize: true, imageResizer: true },
-  { feature: 'Download all images together', airanko: true, bulkResize: 'Partial', imageResizer: 'Paid only' },
-]
-
-function ComparisonCell({ value }: { value: boolean | string }) {
-  if (value === true) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-          <Check className="h-3.5 w-3.5 text-primary" />
-        </span>
-      </span>
-    )
-  }
-  if (value === false) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
-          <X className="h-3.5 w-3.5 text-muted-foreground" />
-        </span>
-      </span>
-    )
-  }
-  return (
-    <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{value}</span>
-  )
-}
 
 // ─── Section: Why Choose Bullets ────────────────────────────────────────────
 
 const whyChoose = [
-  'Process multiple images online without software installation, signup, or hidden limits.',
-  'Resize, compress, and convert images completely free while maintaining quality.',
-  'Works directly in your browser for secure processing and faster results.',
-  'Convert and optimize multiple images within seconds using powerful batch support.',
+  'Process multiple images online without software installation or signup.',
+  'Resize, compress and convert images for free.',
+  'Works directly in your browser for in-browser processing.',
   'Designed for bloggers, businesses, ecommerce stores, designers, and website owners.',
 ]
+
+
+export const bulkImageFaqs = [
+  {
+    "q": "What is a bulk image resizer & converter?",
+    "a": "A bulk image resizer & converter helps you resize, compress and convert multiple images at the same time. It saves time by processing all selected images together instead of editing them one by one. Ai Ranko accepts PNG, JPEG, WebP, GIF and BMP where your browser can decode them."
+  },
+  {
+    "q": "Is the bulk image resizer free to use?",
+    "a": "Yes. Ai Ranko's bulk image resizer & converter is free, with no signup and no watermark."
+  },
+  {
+    "q": "Are my images uploaded to a server?",
+    "a": "No. Resizing and conversion happen in your browser using local file data and canvas, so the tool does not upload your images to a server."
+  },
+  {
+    "q": "Which image formats are supported?",
+    "a": "You can add image files your browser can decode, including PNG, JPEG, WebP, GIF and BMP. The output menu offers PNG, JPEG, WebP and GIF; browser canvas support determines the encoded format, and an unsupported GIF export can fall back to PNG. Animation is not preserved. Use PNG, JPEG or WebP for a predictable batch output and check the downloaded files."
+  },
+  {
+    "q": "Can I convert images to WebP in bulk?",
+    "a": "Yes. Choose WebP as the global output format and remove any per-image format overrides to apply it throughout the batch. WebP is one of the image formats Google Search supports (Google Search Central)."
+  },
+  {
+    "q": "How many images can I resize at once?",
+    "a": "There is no fixed file-count or file-size limit in the tool. Because the work happens in your browser, very large batches or very large photos need more memory and take longer. On a phone or an older laptop, resize them in smaller groups."
+  },
+  {
+    "q": "Can I give every image the same size?",
+    "a": "Yes, by setting the same width and height in each image's settings. With its aspect ratio locked, changing one dimension adjusts the other; unlock it to enter an exact width and height, which can stretch the image. Global percentage scaling works across the batch, but the global width, height and preset fields currently do not control the processed dimensions."
+  },
+  {
+    "q": "Can I set a different size for one image?",
+    "a": "Yes. Use the per-image settings on that image to change its size or format while the rest of the batch keeps the global settings."
+  },
+  {
+    "q": "Will resizing reduce image quality?",
+    "a": "Making an image smaller keeps it sharp in most cases; making it larger than the original can make it look soft or blurry. Saving as JPEG or WebP at a lower quality setting makes the file smaller but can show artefacts, so check a few images before you download the whole batch."
+  },
+  {
+    "q": "How do I download all the images?",
+    "a": "Click Download All to process the batch and download each image as a separate file, not a ZIP. Your browser may ask you to allow multiple downloads. You can also use Download on an individual image. Check each Filename field before downloading so its extension matches the output format you selected."
+  },
+  {
+    "q": "What size should images be for a website?",
+    "a": "Use the largest size the image is actually shown at on the page, not the size straight from the camera. Images are often the largest part of a page's size, and oversized files make pages slow to load (Google Search Central). Our image resizer is easier for a single image you also want to crop."
+  },
+  {
+    "q": "Should I resize or compress my images?",
+    "a": "Usually both. Resizing reduces the pixel dimensions; compression reduces the file size at those dimensions. Resize first to the size you need, then choose a quality setting that keeps the image sharp."
+  },
+  {
+    "q": "Does the tool rename my files?",
+    "a": "Each image has an editable Filename field. Its initial name uses a lowercase, hyphenated version of the original name, the original width and height, and a .webp extension. Changing size or format does not automatically update that field, so edit it before downloading. If the field is empty, the tool generates a name from the processed dimensions and selected format. Short, descriptive file names give Google a light clue about what an image shows (Google Search Central)."
+  },
+  {
+    "q": "Do I need to install anything?",
+    "a": "No. The tool works in a modern browser on desktop or mobile. You don't need to install software or create an account."
+  }
+]
+
+function FaqAnswer({ text }: { text: string }) {
+  return <>{text.split(/(Google Search Central|image resizer)/g).map((part, i) =>
+    part === 'Google Search Central' ? <a key={i} href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener" className="text-primary hover:underline">{part}</a> :
+    part === 'image resizer' && text.startsWith('Use the largest size') ? <a key={i} href="/tools/image-resizer" className="text-primary hover:underline">{part}</a> : part
+  )}</>
+}
 
 export default function BulkImageResizerSeoSections() {
   return (
@@ -229,7 +244,7 @@ export default function BulkImageResizerSeoSections() {
               A bulk image resizer &amp; converter helps you resize, compress, and convert multiple images at the same time. It saves time by processing all selected images together instead of editing them one by one.
             </p>
             <p>
-              AI Ranko&apos;s tool works directly in your browser and supports JPG, PNG, WebP, GIF, and BMP formats. It is perfect for websites, ecommerce stores, blogs, and social media image optimization.
+              Ai Ranko&apos;s tool works in your browser and accepts PNG, JPEG, WebP, GIF and BMP where your browser can decode them. It&apos;s useful for websites, online shops, blogs and social media images. This batch image resizer lets you resize images in bulk with shared percentage, format and quality settings, plus per-image dimensions.
             </p>
           </div>
         </div>
@@ -243,7 +258,7 @@ export default function BulkImageResizerSeoSections() {
               Key Features
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              Resize, convert, and optimize multiple images with powerful batch processing tools designed for faster workflows, better image quality, and improved website performance.
+              Resize, convert and optimise multiple images with batch tools for websites, shops and social media.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -281,19 +296,19 @@ export default function BulkImageResizerSeoSections() {
                   Save time by resizing and converting multiple images in one process instead of editing files manually.
                 </p>
                 <p>
-                  AI Ranko&apos;s bulk image tool helps improve website speed, SEO performance, and overall workflow efficiency. It is perfect for bloggers, ecommerce stores, designers, developers, and social media creators.
+                  Smaller, correctly sized images help pages load faster. The tool is built for bloggers, online shops, designers, developers and social media creators.
                 </p>
                 <p>
-                  Optimize images for websites, product pages, ads, and social platforms in just a few clicks.
+                  Use bulk resize for websites, product pages, ads and social platforms in one batch.
                 </p>
               </div>
             </div>
             <ul className="flex flex-col gap-3">
               {[
                 'Resize and convert images in a single workflow',
-                'Boost website speed and Core Web Vitals',
+                'Prepare images at the size your pages actually show them',
                 'Built for bloggers, designers, and ecommerce stores',
-                'Optimize images for ads and social platforms',
+                'Optimise images for ads and social platforms',
                 'No software, no signup, no watermark',
               ].map((text) => (
                 <li
@@ -347,6 +362,22 @@ export default function BulkImageResizerSeoSections() {
         </div>
       </section>
 
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">Getting a Mixed Batch to One Size</h2>
+          <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p>Photos from different cameras and phones rarely share the same shape. Choose the method that fits your goal:</p>
+            <ul className="flex flex-col gap-3">
+              <li><strong>Keep the shape:</strong> in each image&apos;s settings, leave the aspect ratio locked and change one dimension. The other dimension adjusts to match. There is no automatic fit-within-box mode.</li>
+              <li><strong>Exact size:</strong> unlock the aspect ratio in each image&apos;s settings and enter the same width and height for every file. This can stretch images that started a different shape.</li>
+              <li><strong>Percentage:</strong> use the global percentage to scale images without individual dimension overrides by the same share of their original size. This is useful when the originals vary a lot.</li>
+              <li><strong>One image needs something different?</strong> Change it in its per-image settings and leave the rest on the global percentage, format and quality settings.</li>
+            </ul>
+            <p>The global width, height and preset fields currently do not control the processed dimensions. Use per-image dimensions for exact sizes. Check two or three results before you download the whole batch.</p>
+</div>
+        </div>
+      </section>
+
       {/* ── Best Use Cases ── */}
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
@@ -355,7 +386,7 @@ export default function BulkImageResizerSeoSections() {
               Best Use Cases
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              From ecommerce stores to social media creators — built for every image workflow.
+              For online shops, blogs and social media images.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -380,56 +411,25 @@ export default function BulkImageResizerSeoSections() {
         </div>
       </section>
 
-      {/* ── Comparison ── */}
-      <section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-10 text-center">
-            <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-              How We Compare
-            </h2>
-            <p className="mt-2 text-muted-foreground text-pretty">
-              See why AI Ranko&apos;s bulk image resizer &amp; converter performs better for bulk image processing.
-            </p>
-          </div>
-          <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-background">
-                  <th className="px-5 py-4 text-left font-heading font-semibold text-foreground w-2/5">
-                    Feature
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-primary w-1/5">
-                    AI Ranko
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    BulkResizePhotos.com
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    ImageResizer.com
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row, i) => (
-                  <tr
-                    key={row.feature}
-                    className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-card' : 'bg-background'}`}
-                  >
-                    <td className="px-5 py-3.5 font-medium text-foreground">{row.feature}</td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.airanko} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.bulkResize} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.imageResizer} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">Large Batches and Your Device</h2>
+          <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base"><p>The tool has no fixed file-count or file-size limit, because images are processed on your device rather than on a server. That means the practical limit is your browser&apos;s memory: dozens of large photos on a phone can slow things down. If that happens, resize in smaller groups, close other tabs, or reduce the size of the originals first.</p></div>
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">Resize, Compress or Convert? Choosing the Right Settings</h2>
+          <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <ul className="flex flex-col gap-3">
+              <li><strong>Resize</strong> when the image is larger than it will ever be shown. Use the largest width your page or platform displays it at.</li>
+              <li><strong>Compress</strong> when the size is right but the file is still heavy. Lower the JPEG or WebP quality a little and check the result for blur or blocky areas.</li>
+              <li><strong>Convert</strong> when you need a different format: WebP is often smaller than JPEG or PNG at similar quality, and Google Search supports BMP, GIF, JPEG, PNG, WebP, SVG and AVIF images (<a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener" className="text-primary hover:underline">Google Search Central</a>). These are Google&apos;s supported formats, not a list of this tool&apos;s output options.</li>
+              <li><strong>Name files clearly:</strong> edit the Filename field before downloading, for example <code>blue-running-shoes.webp</code>. Match its extension to your output format and check the saved file. Google says a short, descriptive file name gives it a light clue about the image (<a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener" className="text-primary hover:underline">Google Search Central</a>).</li>
+            </ul>
+            <p>Need to crop or resize a single image? Use the <a href="/tools/image-resizer" className="text-primary hover:underline">image resizer</a>.</p>
+</div>
         </div>
       </section>
 
@@ -438,10 +438,10 @@ export default function BulkImageResizerSeoSections() {
         <div className="mx-auto max-w-5xl">
           <div className="mb-10 text-center">
             <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-              Benefits of Image Optimization for SEO &amp; Performance
+              Why Image Size Matters for Your Pages
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              Optimized images help websites load faster, reduce bandwidth, and improve search rankings.
+              Images are often the largest part of a page&apos;s size, so oversized images make pages slow to load (<a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener" className="text-primary hover:underline">Google Search Central</a>).
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -466,14 +466,30 @@ export default function BulkImageResizerSeoSections() {
         </div>
       </section>
 
-      {/* ── Why Choose AI Ranko ── */}
+      <section id="faq" className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl text-center">Frequently Asked Questions</h2>
+          <div className="mt-8 flex flex-col gap-3">
+            {bulkImageFaqs.map(({ q, a }) => (
+              <details key={q} className="group rounded-xl border border-border bg-card overflow-hidden">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-left list-none">
+                  <h3 className="font-heading text-sm font-semibold text-foreground sm:text-base">{q}</h3>
+                </summary>
+                <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground"><FaqAnswer text={a} /></p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Why Choose Ai Ranko ── */}
       <section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl text-center">
-            Why Choose AI Ranko Bulk Image Resizer?
+            Why Choose Ai Ranko&apos;s Bulk Image Resizer?
           </h2>
           <p className="mt-4 text-center text-muted-foreground text-pretty">
-            AI Ranko makes bulk image resizing and conversion simple, fast, and secure for everyone.
+            Ai Ranko makes bulk image resizing and conversion simple for everyone.
           </p>
           <ul className="mt-8 flex flex-col gap-3">
             {whyChoose.map((text) => (

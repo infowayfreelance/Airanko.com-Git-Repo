@@ -960,13 +960,13 @@ export default function BulkImageResizerTool() {
         <div className="flex items-center gap-2 mb-2">
           <Badge variant="secondary" className="text-xs">Free Tool</Badge>
           <Badge variant="secondary" className="text-xs bg-primary/10 text-primary border-0">Browser-based</Badge>
-          <Badge variant="secondary" className="text-xs bg-green-50 text-green-700 border-0">Unlimited Images</Badge>
+          <Badge variant="secondary" className="text-xs bg-green-50 text-green-700 border-0">Batch Resize</Badge>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl text-balance">
           Bulk Image Resizer &amp; Converter
         </h1>
         <p className="mt-2 text-muted-foreground text-pretty">
-          Resize and convert unlimited images at once with global settings, or fine-tune each image individually — 100% client-side, files never leave your device.
+          Resize and convert a whole batch of images at once with global percentage, format and quality settings, or fine-tune each image individually. Processing happens in your browser.
         </p>
       </div>
 
@@ -993,7 +993,7 @@ export default function BulkImageResizerTool() {
             {images.length > 0 ? 'Drop, paste, or click to add more' : 'Drop, paste, or click to upload'}
           </p>
           <p className="mt-1 text-sm">
-            Drag files, press <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs font-mono">Ctrl/Cmd + V</kbd> to paste, or click to browse — PNG, JPEG, WebP, GIF &middot; unlimited files
+            Drag files, press <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs font-mono">Ctrl/Cmd + V</kbd> to paste, or click to browse — PNG, JPEG, WebP, GIF and BMP where your browser can decode them &middot; add as many files as your device can handle
           </p>
         </div>
         <input
