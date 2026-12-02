@@ -340,10 +340,10 @@ export default function SeoStrategyMakerTool() {
                 AI SEO Strategy Creator — Free SEO Plan Generator
               </h1>
               <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Enter your website URL and let AI do the heavy lifting. Ai Ranko crawls your site, analyzes competitors, and builds a complete SEO strategy — keywords, content calendar, technical fixes, and a 2-month action plan.
+                Enter your website URL and Ai Ranko reads your pages, compares them with any competitors you add and builds an SEO plan: target keywords, a content calendar, technical fixes and an 8-week roadmap.
               </p>
               <p className="mt-2 text-sm font-medium text-primary">
-                No guesswork. No agencies. No cost.
+                Free to use. Check the plan against your own data before you act on it.
               </p>
             </div>
 
@@ -774,7 +774,7 @@ function Step2({
           Your keyword list
         </h2>
         <p className="text-muted-foreground mt-1">
-          Paste keywords from Semrush, Ahrefs, or Google Keyword Planner — one
+          Paste keywords from your own research or a keyword export — one
           per line. We&apos;ll prioritize them and map each to a target page.
         </p>
       </div>
@@ -809,7 +809,7 @@ function Step2({
           className="font-mono text-sm"
         />
         <p className="text-xs text-muted-foreground mt-1.5">
-          Tip: paste the &quot;Keyword&quot; column from your Semrush/Ahrefs
+          Tip: paste the &quot;Keyword&quot; column from your keyword
           export — we&apos;ll auto-detect CSV format.
         </p>
       </div>

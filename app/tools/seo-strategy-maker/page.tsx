@@ -2,166 +2,83 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, Zap } from 'lucide-react'
 import Navbar from '@/components/navbar'
-import ToolSchema from '@/components/ToolSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import SeoStrategyMakerTool from '@/components/seo-strategy-maker/seo-strategy-maker-tool'
-import SeoStrategyMakerSeoSections from '@/components/seo-strategy-maker-seo-sections'
+import SeoStrategyMakerSeoSections, { strategyFaqs } from '@/components/seo-strategy-maker-seo-sections'
 import { CookieSettingsLink } from '@/components/cookie-consent/cookie-settings-link'
 
 export const metadata: Metadata = {
-  title: 'AI SEO Strategy Creator & Plan Generator (Free) | Ai Ranko',
-  description:
-    'Free AI SEO strategy creator: enter your URL and get keyword research, competitor gaps, a content calendar, a technical checklist and a 2-month SEO roadmap.',
+  title: "AI SEO Strategy Creator & Roadmap Planner (Free) | Ai Ranko",
+  description: "Free AI SEO strategy creator: enter your URL for keywords, competitor gaps, a content calendar, a technical checklist and an 8-week SEO roadmap.",
   keywords:
     'SEO strategy maker, SEO plan generator, AI SEO tool, free SEO strategy, keyword strategy, content calendar, SEO roadmap, competitor analysis, technical SEO checklist',
   alternates: {
     canonical: 'https://airanko.com/tools/seo-strategy-maker',
   },
   openGraph: {
-    title: 'AI SEO Strategy Creator & Plan Generator (Free) | Ai Ranko',
-    description:
-      'Free AI SEO strategy creator: enter your URL and get keyword research, competitor gaps, a content calendar, a technical checklist and a 2-month SEO roadmap.',
+    title: "AI SEO Strategy Creator & Roadmap Planner (Free) | Ai Ranko",
+    description: "Free AI SEO strategy creator: enter your URL for keywords, competitor gaps, a content calendar, a technical checklist and an 8-week SEO roadmap.",
     url: 'https://airanko.com/tools/seo-strategy-maker',
-    siteName: 'AI Ranko',
+    siteName: 'Ai Ranko',
     images: [
       {
-        url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20Resizer%20and%20converter%20tool%20open%20graph-airanko-fRSh9KtchB104ghNi32hTIxcT2OE87.webp',
+        url: 'https://airanko.com/ai-ranko-og.webp',
         width: 1200,
         height: 630,
-        alt: 'AI SEO Strategy Maker — Free Custom SEO Plan Generator | Ai Ranko',
+        alt: 'AI SEO Strategy Creator — Ai Ranko',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_GB',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI SEO Strategy Maker — Free Custom SEO Plan Generator | Ai Ranko',
-    description:
-      'Generate a complete SEO strategy in seconds. Get keyword research, competitor analysis, content calendar, technical SEO checklist & a 2-month action plan — 100% free & AI-powered.',
+    title: "AI SEO Strategy Creator & Roadmap Planner (Free) | Ai Ranko",
+    description: "Free AI SEO strategy creator: enter your URL for keywords, competitor gaps, a content calendar, a technical checklist and an 8-week SEO roadmap.",
     images: [
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20Resizer%20and%20converter%20tool%20open%20graph-airanko-fRSh9KtchB104ghNi32hTIxcT2OE87.webp',
+      'https://airanko.com/ai-ranko-og.webp',
     ],
   },
 }
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'AI SEO Strategy Creator — Free SEO Plan Generator',
-  description:
-    'Free AI SEO strategy creator: enter your URL and get keyword research, competitor gaps, a content calendar, a technical checklist and a 2-month SEO roadmap.',
-  url: 'https://airanko.com/tools/seo-strategy-maker',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'All',
-  browserRequirements: 'Requires JavaScript. Works in modern browsers.',
-  featureList: [
-    'Auto site crawl — meta tags, schema, sitemap, robots.txt',
-    'AI-powered keyword strategy',
-    'Competitor analysis and ranking gap discovery',
-    'Content calendar aligned with search intent',
-    'Technical SEO checklist with prioritized fixes',
-    '2-month week-by-week SEO action roadmap',
-    'Local SEO audit support',
-    'Client-ready output — no formatting needed',
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://airanko.com/tools/seo-strategy-maker#app",
+  "name": "AI SEO Strategy Creator",
+  "url": "https://airanko.com/tools/seo-strategy-maker",
+  "description": "Builds an SEO plan from your website: reads your pages, meta tags, schema, XML sitemap and robots.txt (Quick Audit or Full Site Audit), takes your target keywords and optional competitor URLs, and returns a keyword strategy, competitor gaps, a content calendar, a technical checklist and an 8-week roadmap, with an optional local SEO section.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Works in modern browsers.",
+  "isAccessibleForFree": true,
+  "featureList": [
+    "Quick Audit: homepage plus up to 8 pages; Full Site Audit: homepage plus up to 40 pages, preferring XML sitemap URLs",
+    "Reads meta tags, schema markup, sitemap and robots.txt",
+    "Target keyword strategy",
+    "Optional competitor URLs and gap analysis",
+    "Content calendar",
+    "Technical SEO checklist",
+    "8-week, week-by-week roadmap",
+    "Optional local SEO and NAP consistency section"
   ],
-  creator: {
-    '@type': 'Organization',
-    name: 'AI Ranko',
-    url: 'https://airanko.com',
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
   },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  "provider": {
+    "@id": "https://airanko.com/#organization"
+  }
 }
 
 const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is an AI SEO strategy creator?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'An AI SEO strategy creator (also called an SEO strategy maker or generator) is a tool that automatically analyzes your website and generates a complete SEO plan — including keyword research, competitor analysis, content calendar, technical checklist, and a month-by-month action roadmap.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: "Is Ai Ranko's SEO strategy maker really free?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, completely free. No credit card, no subscription, and no signup required. Just enter your website URL and get a full AI-generated SEO strategy instantly.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does the AI crawl my website?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Once you enter your URL, Ai Ranko automatically crawls your site's internal pages, meta tags, schema markup, sitemap, and robots.txt — no manual input needed.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I use this tool without technical SEO knowledge?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Absolutely. The tool is built for marketers, business owners, and bloggers — not just SEO experts. Every recommendation is clear, prioritized, and ready to act on.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is Ai Ranko different from Semrush or Ahrefs?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Semrush and Ahrefs are powerful but expensive, complex, and require months to master. Ai Ranko gives you a complete, client-ready SEO strategy in seconds — for free, with zero setup.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does the tool support local SEO strategy?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Toggle on the local business option and Ai Ranko generates a full local SEO audit — including NAP consistency, geo-relevance signals, and location-based keyword strategy.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is included in the 2-month SEO roadmap?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The roadmap breaks your own audit findings into an 8-week, week-by-week plan — covering what to fix technically, which pages to improve or create, and which local/off-page opportunities to pursue, in the right order.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How accurate is the AI-generated SEO strategy?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "The strategy is based on real site crawl data, your target keywords, and competitor analysis. It follows Google's 2025 E-E-A-T guidelines — always validate with your own market research for best results.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I use this tool for client SEO reporting?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. The output is structured and professional — making it easy to present to clients as a ready-to-execute SEO plan without any additional formatting.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How often should I generate a new SEO strategy?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "It's recommended to refresh your SEO strategy every 3–6 months — or whenever you launch new pages, enter a new market, or notice a significant drop in organic traffic.",
-      },
-    },
-  ],
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  '@id': 'https://airanko.com/tools/seo-strategy-maker#faq',
+  mainEntity: strategyFaqs.map(({ q, a }) => ({
+    '@type': 'Question', name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export default function SeoStrategyMakerPage() {
@@ -175,7 +92,6 @@ export default function SeoStrategyMakerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />      <Navbar />
-      <ToolSchema name="SEO Strategy Maker" slug="seo-strategy-maker" description="Crawl your site and generate a complete AI-powered SEO strategy with keyword research, competitor analysis, content calendar and 2-month roadmap." />
       <BreadcrumbSchema items={[{ name: 'Tools', href: '/#tools' }, { name: 'SEO Strategy Maker', href: '/tools/seo-strategy-maker' }]} />
 
       {/* Breadcrumb */}
