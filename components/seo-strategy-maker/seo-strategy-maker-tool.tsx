@@ -216,7 +216,7 @@ export default function SeoStrategyMakerTool() {
       setPhase('analyzing')
       setProgressMsg(
         form.crawlMode === 'full'
-          ? 'Preparing audit — discovering pages and crawling your full site (via sitemap where available)…'
+          ? 'Preparing audit — discovering pages and crawling a larger sample (via sitemap where available)…'
           : 'Preparing audit — discovering pages and crawling your website…',
       )
 
@@ -600,8 +600,8 @@ function Step1({
           Tell us about your website
         </h2>
         <p className="text-muted-foreground mt-1">
-          We&apos;ll crawl your site and analyze every page automatically — no
-          manual work needed.
+          We&apos;ll analyse the pages fetched within your selected crawl mode —
+          review the coverage in your report.
         </p>
       </div>
 
