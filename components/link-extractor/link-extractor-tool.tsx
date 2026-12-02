@@ -1070,7 +1070,7 @@ export default function LinkExtractorTool() {
             {[
               {
                 title: 'Whole-Site Audits',
-                desc: 'Crawl up to 500 pages and surface every internal and external link your site contains.',
+                desc: 'Crawl up to 500 pages (100 by default) and list the links found within your crawl settings.',
                 icon: Network,
               },
               {

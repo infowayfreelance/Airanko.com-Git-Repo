@@ -2,16 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, Zap } from 'lucide-react'
 import Navbar from '@/components/navbar'
-import ToolSchema from '@/components/ToolSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import LinkExtractorTool from '@/components/link-extractor/link-extractor-tool'
-import LinkExtractorSeoSections from '@/components/link-extractor-seo-sections'
+import LinkExtractorSeoSections, { linkExtractorFaqs } from '@/components/link-extractor-seo-sections'
 import { CookieSettingsLink } from '@/components/cookie-consent/cookie-settings-link'
 
 export const metadata: Metadata = {
   title: 'Free Link Extractor — Crawl & Export All Links | Ai Ranko',
   description:
-    'Crawl any website and extract every internal, external, nofollow & file link. Export to CSV, JSON, or TXT — free, no signup needed.',
+    'Crawl a website and list its internal, external, nofollow and file links with their source pages, then export to CSV, JSON or TXT. Free, by Ai Ranko.',
   keywords:
     'link extractor, website crawler, extract all links, internal link checker, external link extractor, nofollow checker, seo link audit, broken link finder, sitemap crawler',
   alternates: {
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Free Link Extractor — Crawl & Export All Links | Ai Ranko',
     description:
-      'Crawl any website and extract every internal, external, nofollow & file link. Export to CSV, JSON, or TXT — free, no signup needed.',
+      'Crawl a website and list its internal, external, nofollow and file links with their source pages, then export to CSV, JSON or TXT. Free, by Ai Ranko.',
     url: 'https://airanko.com/tools/link-extractor',
     siteName: 'AI Ranko',
     images: [
@@ -31,137 +30,25 @@ export const metadata: Metadata = {
         alt: 'Free Link Extractor — Crawl & Export All Links | Ai Ranko',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_GB',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Link Extractor — Crawl & Export All Links | Ai Ranko',
     description:
-      'Crawl any website and extract every internal, external, nofollow & file link. Export to CSV, JSON, or TXT — free, no signup needed.',
+      'Crawl a website and list its internal, external, nofollow and file links with their source pages, then export to CSV, JSON or TXT. Free, by Ai Ranko.',
     images: [
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20Resizer%20and%20converter%20tool%20open%20graph-airanko-fRSh9KtchB104ghNi32hTIxcT2OE87.webp',
     ],
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Free Link Extractor — Crawl & Export All Links',
-  description:
-    'Crawl any website and extract every internal, external, nofollow & file link. Export to CSV, JSON, or TXT — free, no signup needed.',
-  url: 'https://airanko.com/tools/link-extractor',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'All',
-  browserRequirements: 'Requires JavaScript. Works in modern browsers.',
-  featureList: [
-    'Crawl up to 500 pages per run',
-    'Sitemap.xml and robots.txt auto-discovery',
-    'Internal link filtering and audit',
-    'External link filtering and audit',
-    'Nofollow link detection',
-    'File link extraction (PDF, DOC, etc.)',
-    'Export to CSV, JSON, and TXT',
-    'No data stored — 100% private',
-  ],
-  creator: {
-    '@type': 'Organization',
-    name: 'AI Ranko',
-    url: 'https://airanko.com',
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-}
+const jsonLd = {"@context": "https://schema.org", "@type": "WebApplication", "@id": "https://airanko.com/tools/link-extractor#app", "name": "Link Extractor", "url": "https://airanko.com/tools/link-extractor", "description": "Crawl a website and list internal, external, nofollow and file links found in returned HTML. Sitemap discovery adds pages to the crawl queue. CSV and JSON include source pages and occurrence counts; TXT contains URLs only.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript. Works in modern browsers.", "isAccessibleForFree": true, "featureList": ["Crawl up to 500 pages (100 by default), with depth 0–6 (3 by default)", "Sitemap.xml and robots.txt discovery", "Internal, external, nofollow and file link filters", "Source pages and occurrence counts", "Export filtered CSV with source pages and occurrence counts, full crawl JSON, or filtered URLs as TXT"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "provider": {"@id": "https://airanko.com/#organization"}}
 
 const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is a link extractor and what does it do?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'A link extractor crawls a website and collects every URL found across its pages. It identifies internal links, external links, nofollow links, and file links — all in one audit.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How many pages can this tool crawl?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Ai Ranko's Link Extractor crawls up to 500 pages per run, across a depth of 3 levels. It also scans sitemap.xml and robots.txt to find URLs not linked from any visible page.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do I need to create an account to use this tool?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. The Link Extractor is 100% free with no signup, no login, and no subscription required. Just paste your URL and hit crawl.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What export formats are supported?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You can download your full link inventory in CSV, TXT, or JSON format. Each export includes source page URLs and occurrence counts for every link found.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can it detect nofollow links?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. The tool automatically identifies and flags nofollow-tagged links across all crawled pages — essential for accurate link equity analysis and SEO audits.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is this tool safe to use? Is my data stored?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'All crawling happens server-side and no data is ever stored on our servers. Your link audit stays completely private and confidential.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I use this tool to find broken links?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. By extracting all internal and external links across your site, you can cross-reference them to identify broken or dead URLs that may be hurting your SEO.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does it work on all websites?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The tool works on any publicly accessible website. Password-protected, login-gated, or JavaScript-heavy sites may have limited crawl results.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is Ai Ranko different from Screaming Frog?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Ai Ranko is fully browser-based — no installation needed. It's free, stores no data, and requires zero setup. Screaming Frog's free version is limited and requires a desktop download.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does this tool work on mobile devices?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Yes. Ai Ranko's Link Extractor works on all devices and browsers — desktop, tablet, and mobile — with no performance difference.",
-      },
-    },
-  ],
+ "@context": "https://schema.org", "@type": "FAQPage", "@id": "https://airanko.com/tools/link-extractor#faq",
+ mainEntity: linkExtractorFaqs.map(faq => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } }))
 }
 
 export default function LinkExtractorPage() {
@@ -175,7 +62,6 @@ export default function LinkExtractorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />      <Navbar />
-      <ToolSchema name="Link Extractor" slug="link-extractor" description="Crawl any website and extract every link from all pages, including sitemap entries. Export to CSV or JSON." />
       <BreadcrumbSchema items={[{ name: 'Tools', href: '/#tools' }, { name: 'Link Extractor', href: '/tools/link-extractor' }]} />
 
       {/* Breadcrumb */}

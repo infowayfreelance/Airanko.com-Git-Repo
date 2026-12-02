@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   Globe,
   Map,
@@ -14,8 +15,6 @@ import {
   Layers,
   Wrench,
   Monitor,
-  X,
-  Check,
   ChevronDown,
 } from 'lucide-react'
 
@@ -32,13 +31,13 @@ const steps = [
     icon: Filter,
     step: '02',
     title: 'Crawl & Filter',
-    desc: 'We crawl up to 500 pages across depth levels, auto-detect sitemap.xml and robots.txt, and let you filter by internal, external, nofollow, or file links.',
+    desc: 'Crawl up to 500 pages, with 100 pages and depth 3 as the defaults. Depth can be set from 0 to 6. Turn sitemap discovery on and filter internal, external, nofollow or file links.',
   },
   {
     icon: Download,
     step: '03',
-    title: 'Export Instantly',
-    desc: 'Your full link inventory is ready in seconds. Download it as CSV, TXT, or JSON — with source pages and occurrence counts included.',
+    title: 'Export Your Links',
+    desc: 'When the crawl finishes, download your link inventory as CSV, TXT or JSON. CSV and JSON include source pages and occurrence counts; TXT contains URLs only.',
   },
 ]
 
@@ -48,7 +47,7 @@ const features = [
   {
     icon: Search,
     title: 'Whole-Site Crawling',
-    desc: 'Crawl up to 500 pages in a single run — not just the homepage. Every linked page is discovered and scanned automatically.',
+    desc: 'Crawl up to 500 pages in one run, with 100 pages selected by default. Page, depth and domain settings determine which discovered pages are visited.',
   },
   {
     icon: Map,
@@ -58,134 +57,62 @@ const features = [
   {
     icon: Link2,
     title: 'Internal Link Filter',
-    desc: 'Instantly isolate all internal links across your site. Perfect for auditing site structure and crawl depth.',
+    desc: 'Filter internal links found in the crawled pages to review site structure and crawl depth.',
   },
   {
     icon: ExternalLink,
     title: 'External Link Filter',
-    desc: 'Find every outbound link across your entire website. Identify where your link equity is flowing in seconds.',
+    desc: 'Review the sites your crawled pages link out to.',
   },
   {
     icon: EyeOff,
     title: 'Nofollow Detection',
-    desc: 'Spot nofollow-tagged links instantly. Essential for accurate link equity analysis and SEO audits.',
+    desc: 'Spot links marked nofollow, so you can check each one is marked the way you intended.',
   },
   {
     icon: FileText,
     title: 'File Link Extraction',
-    desc: 'Surfaces PDF, DOC, and other file-type links buried deep within your pages — often missed by basic crawlers.',
+    desc: 'Lists PDF, DOC and other recognised file-type links found in the crawled HTML.',
   },
   {
     icon: Download,
     title: 'Export to CSV / JSON / TXT',
-    desc: 'Download your complete link inventory with source page URLs and occurrence counts — ready for any SEO workflow.',
+    desc: 'CSV includes the filtered link list with source pages and counts; JSON includes the full crawl result. TXT contains filtered URLs only.',
   },
   {
     icon: ShieldCheck,
-    title: '100% Private & Secure',
-    desc: 'All crawling happens server-side and no data is ever stored. Your audit stays completely confidential.',
+    title: 'How Your Crawl Is Handled',
+    desc: 'Pages are fetched server-side to build your link list. URLs, fetched HTML and results are processed in memory for the request and current browser page session. The crawler code has no database or browser-storage writes and no explicit application logging; hosting-log retention is not established by this code. Only crawl sites you own or have permission to audit.',
   },
 ]
 
 // ─── Why Link Audits Matter ──────────────────────────────────────────────────
 
 const whyPoints = [
-  { icon: Wrench, text: 'Find and fix broken internal links before they hurt rankings' },
-  { icon: Layers, text: 'Discover orphan pages that aren\'t linked from anywhere on your site' },
-  { icon: ExternalLink, text: 'Audit external links for toxic, lost, or irrelevant connections' },
+  { icon: Wrench, text: 'Build a list of links to test for errors' },
+  { icon: Layers, text: 'Investigate possible orphan pages by comparing your sitemap with crawled internal links' },
+  { icon: ExternalLink, text: 'Review the sites you link out to and remove links that are no longer relevant' },
   { icon: TrendingUp, text: 'Strengthen internal linking for better crawlability and indexation' },
-  { icon: EyeOff, text: 'Analyze nofollow usage to protect and distribute link equity correctly' },
-  { icon: Monitor, text: 'No software installation required — works instantly in your browser' },
-  { icon: CheckCircle2, text: 'Works on all devices and browsers — desktop, tablet, or mobile' },
+  { icon: EyeOff, text: 'Analyse nofollow usage to check links are marked as intended' },
+  { icon: Monitor, text: 'No software to install' },
+  { icon: CheckCircle2, text: 'Works in modern browsers on desktop, tablet and mobile' },
 ]
 
-// ─── Comparison ──────────────────────────────────────────────────────────────
-
-const comparisonRows: {
-  feature: string
-  airanko: boolean | string
-  screamingfrog: boolean | string
-  ahrefs: boolean | string
-}[] = [
-  { feature: 'Free to use', airanko: true, screamingfrog: 'Limited', ahrefs: 'Limited' },
-  { feature: 'No signup required', airanko: true, screamingfrog: true, ahrefs: false },
-  { feature: 'Crawl up to 500 pages', airanko: true, screamingfrog: '500 (free)', ahrefs: 'Paid only' },
-  { feature: 'Sitemap discovery', airanko: true, screamingfrog: true, ahrefs: true },
-  { feature: 'Export CSV / JSON / TXT', airanko: true, screamingfrog: 'Limited', ahrefs: 'Paid only' },
-  { feature: 'Nofollow detection', airanko: true, screamingfrog: true, ahrefs: 'Paid only' },
-  { feature: 'File link extraction', airanko: true, screamingfrog: true, ahrefs: 'Paid only' },
-  { feature: 'No data stored', airanko: true, screamingfrog: false, ahrefs: false },
-  { feature: 'Works in browser', airanko: true, screamingfrog: false, ahrefs: true },
-  { feature: 'No watermark', airanko: true, screamingfrog: true, ahrefs: 'Paid only' },
-]
-
-function ComparisonCell({ value }: { value: boolean | string }) {
-  if (value === true) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-          <Check className="h-3.5 w-3.5 text-primary" />
-        </span>
-      </span>
-    )
-  }
-  if (value === false) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
-          <X className="h-3.5 w-3.5 text-muted-foreground" />
-        </span>
-      </span>
-    )
-  }
-  return (
-    <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{value}</span>
-  )
-}
-
-// ─── FAQ ─────────────────────────────────────────────────────────────────────
-
-const faqs = [
-  {
-    q: 'What is a link extractor and what does it do?',
-    a: 'A link extractor crawls a website and collects every URL found across its pages. It identifies internal links, external links, nofollow links, and file links — all in one audit.',
-  },
-  {
-    q: 'How many pages can this tool crawl?',
-    a: "Ai Ranko's Link Extractor crawls up to 500 pages per run, across a depth of 3 levels. It also scans sitemap.xml and robots.txt to find URLs not linked from any visible page.",
-  },
-  {
-    q: 'Do I need to create an account to use this tool?',
-    a: 'No. The Link Extractor is 100% free with no signup, no login, and no subscription required. Just paste your URL and hit crawl.',
-  },
-  {
-    q: 'What export formats are supported?',
-    a: 'You can download your full link inventory in CSV, TXT, or JSON format. Each export includes source page URLs and occurrence counts for every link found.',
-  },
-  {
-    q: 'Can it detect nofollow links?',
-    a: 'Yes. The tool automatically identifies and flags nofollow-tagged links across all crawled pages — essential for accurate link equity analysis and SEO audits.',
-  },
-  {
-    q: 'Is this tool safe to use? Is my data stored?',
-    a: 'All crawling happens server-side and no data is ever stored on our servers. Your link audit stays completely private and confidential.',
-  },
-  {
-    q: 'Can I use this tool to find broken links?',
-    a: 'Yes. By extracting all internal and external links across your site, you can cross-reference them to identify broken or dead URLs that may be hurting your SEO.',
-  },
-  {
-    q: 'Does it work on all websites?',
-    a: 'The tool works on any publicly accessible website. Password-protected, login-gated, or JavaScript-heavy sites may have limited crawl results.',
-  },
-  {
-    q: 'How is Ai Ranko different from Screaming Frog?',
-    a: "Ai Ranko is fully browser-based — no installation needed. It's free, stores no data, and requires zero setup. Screaming Frog's free version is limited and requires a desktop download.",
-  },
-  {
-    q: 'Does this tool work on mobile devices?',
-    a: "Yes. Ai Ranko's Link Extractor works on all devices and browsers — desktop, tablet, and mobile — with no performance difference.",
-  },
+export const linkExtractorFaqs = [
+  { q: "What is a link extractor and what does it do?", a: "A link extractor crawls a website and collects links found in the pages it reads, within your page and depth settings. It identifies internal links, external links, nofollow links and file links for review.", content: <>{"A link extractor crawls a website and collects links found in the pages it reads, within your page and depth settings. It identifies internal links, external links, nofollow links and file links for review."}</> },
+  { q: "How many pages can this tool crawl?", a: "Ai Ranko's Link Extractor crawls up to 500 pages per run, with a default of 100 pages. Depth ranges from 0 to 6, with a default of 3; the start page is depth 0. When sitemap discovery is on, it reads sitemap URLs found through robots.txt or conventional sitemap locations and queues those pages at depth 1, subject to your settings.", content: <>{"Ai Ranko's Link Extractor crawls up to 500 pages per run, with a default of 100 pages. Depth ranges from 0 to 6, with a default of 3; the start page is depth 0. When sitemap discovery is on, it reads sitemap URLs found through robots.txt or conventional sitemap locations and queues those pages at depth 1, subject to your settings."}</> },
+  { q: "Do I need to create an account to use this tool?", a: "No. The Link Extractor is free, with no signup, no login and no subscription required. Paste your URL and select Crawl Site.", content: <>{"No. The Link Extractor is free, with no signup, no login and no subscription required. Paste your URL and select Crawl Site."}</> },
+  { q: "What export formats are supported?", a: "You can download CSV, TXT or JSON. CSV exports the filtered link list with source pages and occurrence counts; JSON includes the full crawl result, links and crawled-page records. TXT exports only the filtered link URLs, one per line.", content: <>{"You can download CSV, TXT or JSON. CSV exports the filtered link list with source pages and occurrence counts; JSON includes the full crawl result, links and crawled-page records. TXT exports only the filtered link URLs, one per line."}</> },
+  { q: "Can it detect nofollow links?", a: "Yes. The tool has a nofollow flag and filter. It retains the rel value from the first recorded occurrence of each normalised URL; sponsored and ugc can appear in that value but have no dedicated flags. Check the source if the same URL has different rel values on different pages. Google explains nofollow, sponsored and ugc, so review whether links are marked as intended.", content: <>{"Yes. The tool has a nofollow flag and filter. It retains the rel value from the first recorded occurrence of each normalised URL; sponsored and ugc can appear in that value but have no dedicated flags. Check the source if the same URL has different rel values on different pages. Google explains "}<Link href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"nofollow, sponsored and ugc"}</Link>{", so review whether links are marked as intended."}</> },
+  { q: "Is this tool safe to use? Is my data stored?", a: "Pages are fetched server-side to build your link list. URLs, fetched HTML and results are processed in memory for the request and current browser page session. The crawler code has no database or browser-storage writes and no explicit application logging; hosting-log retention is not established by this code. Only crawl sites you own or have permission to audit.", content: <>{"Pages are fetched server-side to build your link list. URLs, fetched HTML and results are processed in memory for the request and current browser page session. The crawler code has no database or browser-storage writes and no explicit application logging; hosting-log retention is not established by this code. Only crawl sites you own or have permission to audit."}</> },
+  { q: "Can I use this tool to find broken links?", a: "Not as a complete broken-link check. It records HTTP failures for pages it crawls, and JSON includes their status codes where available. The seed page reuses its initial HTML without recording that status code in its page record. CSV and TXT do not include status codes, and external destinations and file links are not routinely fetched to validate them. Export the list for further testing or run a site audit for page-level problems.", content: <>{"Not as a complete broken-link check. It records HTTP failures for pages it crawls, and JSON includes their status codes where available. The seed page reuses its initial HTML without recording that status code in its page record. CSV and TXT do not include status codes, and external destinations and file links are not routinely fetched to validate them. Export the list for further testing or run a "}<Link href="/tools/site-audit" className="font-semibold text-primary hover:underline">{"site audit"}</Link>{" for page-level problems."}</> },
+  { q: "Does it work on all websites?", a: "The tool works on publicly accessible websites. Password-protected or login-gated pages can't be crawled, and sites that block automated requests or build their links with JavaScript may return fewer results.", content: <>{"The tool works on publicly accessible websites. Password-protected or login-gated pages can't be crawled, and sites that block automated requests or build their links with JavaScript may return fewer results."}</> },
+  { q: "Does this tool work on mobile devices?", a: "Yes. The Link Extractor works in modern browsers on desktop, tablet and mobile.", content: <>{"Yes. The Link Extractor works in modern browsers on desktop, tablet and mobile."}</> },
+  { q: "What's the difference between internal and external links?", a: "Internal links point to other pages on the same website; external links point to a different domain. Internal links help visitors and search engines find your pages, while external links show where your site sends people.", content: <>{"Internal links point to other pages on the same website; external links point to a different domain. Internal links help visitors and search engines find your pages, while external links show where your site sends people."}</> },
+  { q: "Can it find orphan pages?", a: "It can help you find candidates. Compare a separate sitemap URL list with internal link targets in the export. A URL with no incoming link in a limited crawl may simply be outside the pages inspected, so confirm coverage before calling it an orphan. Google recommends linking to pages you want found (Google Search Central).", content: <>{"It can help you find candidates. Compare a separate sitemap URL list with internal link targets in the export. A URL with no incoming link in a limited crawl may simply be outside the pages inspected, so confirm coverage before calling it an orphan. Google recommends linking to pages you want found ("}<Link href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"Google Search Central"}</Link>{")."}</> },
+  { q: "Does it read links added by JavaScript?", a: "No. It reads the HTML each page returns, so links added later by JavaScript may not appear.", content: <>{"No. It reads the HTML each page returns, so links added later by JavaScript may not appear."}</> },
+  { q: "Does the crawler respect robots.txt?", a: "It reads robots.txt to find sitemaps, but doesn't use Disallow rules to skip URLs. Crawl only sites you own or have permission to audit.", content: <>{"It reads robots.txt to find sitemaps, but doesn't use Disallow rules to skip URLs. Crawl only sites you own or have permission to audit."}</> },
+  { q: "How is this different from the Site Audit tool?", a: "The Link Extractor gives you a full list of links and where they appear. The Site Audit checks pages for SEO, performance and security issues. Use the link list for internal-linking and outbound-link reviews, and the audit for page-level problems.", content: <>{"The Link Extractor gives you a full list of links and where they appear. The "}<Link href="/tools/site-audit" className="font-semibold text-primary hover:underline">{"Site Audit"}</Link>{" checks pages for SEO, performance and security issues. Use the link list for internal-linking and outbound-link reviews, and the audit for page-level problems."}</> }
 ]
 
 export default function LinkExtractorSeoSections() {
@@ -236,7 +163,7 @@ export default function LinkExtractorSeoSections() {
               Key Features
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              Everything you need for a complete link audit — in one free tool.
+              Filters and exports to help you review the links found in your crawl.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -261,6 +188,7 @@ export default function LinkExtractorSeoSections() {
         </div>
       </section>
 
+<section className="px-4 py-16 sm:px-6 lg:px-8"><div className="mx-auto max-w-5xl"><h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">{"What the Link Extractor Finds, and What It Can't See"}</h2><ul className="flex flex-col gap-3"><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Finds:"}</strong>{" anchor links in crawled HTML, grouped as internal, external, nofollow or file links, with email, telephone and fragment links also collected. Sitemap discovery adds URLs to the crawl queue; sitemap-only URLs are not automatically added to the link export."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Shows:"}</strong>{" anchor text, source pages, occurrence counts and the first recorded rel value for each normalised URL. Common tracking parameters and fragments are removed from normalised web URLs."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"May miss:"}</strong>{" pages behind a login, sites that block automated requests, links added by JavaScript, and pages beyond your selected limits."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Status checks:"}</strong>{" HTTP results are recorded for pages visited by the crawler, with the seed-page record exception explained in the FAQ. The link export is not a status check of every destination. For page-level problems, run a "}<Link href="/tools/site-audit" className="font-semibold text-primary hover:underline">{"site audit"}</Link>{"."}</></li></ul></div></section>
       {/* ── Why Link Audits Matter ── */}
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
@@ -270,7 +198,7 @@ export default function LinkExtractorSeoSections() {
                 Why Link Audits Matter
               </h2>
               <p className="mt-3 text-muted-foreground leading-relaxed text-pretty">
-                Broken links, lost link equity, and weak internal structure silently damage your SEO. This tool surfaces every issue — before Google does.
+                Broken links and weak internal linking make pages harder for visitors and search engines to reach. A full link list is the starting point for fixing them.
               </p>
             </div>
             <ul className="flex flex-col gap-3">
@@ -293,82 +221,9 @@ export default function LinkExtractorSeoSections() {
         </div>
       </section>
 
-      {/* ── Comparison ── */}
-      <section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-10 text-center">
-            <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-              How We Compare
-            </h2>
-            <p className="mt-2 text-muted-foreground text-pretty">
-              See why Ai Ranko&apos;s Link Extractor outperforms the rest.
-            </p>
-          </div>
-          <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-background">
-                  <th className="px-5 py-4 text-left font-heading font-semibold text-foreground w-2/5">
-                    Feature
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-primary w-1/5">
-                    AI Ranko
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    Screaming Frog
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    Ahrefs
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row, i) => (
-                  <tr
-                    key={row.feature}
-                    className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-card' : 'bg-background'}`}
-                  >
-                    <td className="px-5 py-3.5 font-medium text-foreground">{row.feature}</td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.airanko} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.screamingfrog} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.ahrefs} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SEO Content Block ── */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-            The Fastest Way to Extract Every Link From Any Website
-          </h2>
-          <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            <p>
-              Whether you need a quick <strong className="text-foreground">link extractor online</strong> to audit a client site, or want to crawl a full website for a technical SEO review, Ai Ranko handles it all in one place. No downloads, no subscriptions — just paste a URL and get results instantly.
-            </p>
-            <p>
-              Internal linking is one of the highest-impact SEO factors most teams overlook. With Ai Ranko&apos;s <strong className="text-foreground">internal link checker</strong>, you can map your entire site structure, spot orphan pages, and fix crawl gaps — all without touching a single line of code.
-            </p>
-            <p>
-              External links shape how Google evaluates your site&apos;s trust and authority. Our <strong className="text-foreground">external link extractor</strong> scans every page and surfaces all outbound connections, so you can identify toxic links, lost partnerships, or unintentional nofollow tags before they cost you rankings.
-            </p>
-            <p>
-              Unlike desktop crawlers that require installation and eat your system resources, everything here runs directly in your browser. Your data is never stored on our servers — making it the fastest, most private <strong className="text-foreground">website link crawler</strong> built for SEO professionals, developers, and site owners alike.
-            </p>
-          </div>
-        </div>
-      </section>
-
+<section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8"><div className="mx-auto max-w-5xl"><h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">{"How to Use Your Link Export in an SEO Audit"}</h2><ol className="flex flex-col gap-3"><li className="text-sm text-muted-foreground leading-relaxed"><>{"1. "}<strong className="text-foreground">{"Find orphan pages."}</strong>{" Compare a separate sitemap URL inventory with internal link targets in the export. Missing incoming links in a limited crawl are orphan candidates, not proof that no page links to them; Google recommends linking to the pages you want found ("}<Link href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"Google Search Central"}</Link>{")."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><>{"2. "}<strong className="text-foreground">{"Check anchor text."}</strong>{" The export retains the first anchor text recorded for each normalised URL. Filter internal links and look for vague anchors such as \"click here\"; descriptive anchor text helps people and Google understand the target page ("}<Link href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"Google Search Central"}</Link>{")."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><>{"3. "}<strong className="text-foreground">{"Review outbound links."}</strong>{" Filter external links and remove ones that are outdated or no longer relevant. Paid or sponsored links should carry rel=\"sponsored\" or rel=\"nofollow\" ("}<Link href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"Google Search Central"}</Link>{")."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><>{"4. "}<strong className="text-foreground">{"Test for errors."}</strong>{" Review failed crawled pages, then take the link list into a separate URL check for destinations not crawled, or run a "}<Link href="/tools/site-audit" className="font-semibold text-primary hover:underline">{"site audit"}</Link>{", then fix or redirect anything broken."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><>{"5. "}<strong className="text-foreground">{"Tidy up your sitemaps."}</strong>{" If important pages are missing from the sitemap, rebuild it with the "}<Link href="/tools/xml-sitemap-generator" className="font-semibold text-primary hover:underline">{"XML sitemap generator"}</Link>{", or create a page for visitors with the "}<Link href="/tools/html-sitemap-generator" className="font-semibold text-primary hover:underline">{"HTML sitemap generator"}</Link>{". Not sure which you need? Read "}<Link href="/blog/html-sitemap-vs-xml-sitemap" className="font-semibold text-primary hover:underline">{"HTML sitemap vs XML sitemap"}</Link>{"."}</></li></ol></div></section>
+<section className="px-4 py-16 sm:px-6 lg:px-8"><div className="mx-auto max-w-3xl"><h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">{"Extract Every Link From a Website"}</h2><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Whether you need a "}<strong className="text-foreground">{"link extractor online"}</strong>{" to audit a client site, or want to crawl a website for a technical SEO review, Ai Ranko handles it in one place: no downloads, no subscriptions, just paste a URL and crawl."}</></p><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Internal links help visitors and search engines find your pages ("}<Link href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener" className="font-semibold text-primary hover:underline">{"Google Search Central"}</Link>{"). Use the "}<strong className="text-foreground">{"internal link checker"}</strong>{" to review links found within your crawl settings, compare incoming links with a separate sitemap inventory and investigate possible gaps."}</></p><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Our "}<strong className="text-foreground">{"external link extractor"}</strong>{" lists outbound connections found in the crawled HTML, so you can spot outdated links, links to pages that have moved and nofollow tags you didn't intend."}</></p><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Pages are fetched server-side; the current request and browser page session hold crawl data in memory. The application has no database or browser-storage writes or explicit logging, while hosting-log retention is not established by its code. This "}<strong className="text-foreground">{"website link crawler"}</strong>{" is built for SEO professionals, developers, and site owners alike."}</></p><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Prefer to do it by hand? Our guide on "}<Link href="/blog/how-to-extract-all-links-from-a-website" className="font-semibold text-primary hover:underline">{"how to extract all links from a website"}</Link>{" shows the manual methods."}</></p></div></section>
+<section className="px-4 py-16 sm:px-6 lg:px-8"><div className="mx-auto max-w-5xl"><h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">{"Crawl Settings Explained"}</h2><ul className="flex flex-col gap-3"><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Pages:"}</strong>{" up to 500 pages per run, with a default of 100. This is a maximum, not a guarantee that every queued URL will be visited. Start with a lower number on large sites."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Depth:"}</strong>{" ranges from 0 to 6, with a default of 3. The start page is depth 0; depth 1 includes directly linked pages. Each extra level can follow links from those pages. Sitemap seeds enter the queue at depth 1."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Same domain:"}</strong>{" restricts queued URLs to the start host when enabled. External links are listed but are not followed through ordinary link traversal; turning the switch off does not create a general external-site crawl."}</></li><li className="text-sm text-muted-foreground leading-relaxed"><><strong className="text-foreground">{"Sitemap on:"}</strong>{" reads Sitemap directives in robots.txt or tries conventional sitemap locations, including nested indexes. It adds discovered URLs to the queue within the other settings. It does not enforce robots.txt Disallow rules."}</></li></ul><p className="mt-3 text-muted-foreground leading-relaxed text-pretty"><>{"Crawl only sites you own or have permission to audit, and keep crawls to a reasonable size."}</></p></div></section>
       {/* ── FAQ ── */}
       <section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
@@ -381,7 +236,7 @@ export default function LinkExtractorSeoSections() {
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            {faqs.map((faq, i) => (
+            {linkExtractorFaqs.map((faq, i) => (
               <details
                 key={i}
                 className="group rounded-2xl border border-border bg-background shadow-sm"
@@ -391,7 +246,7 @@ export default function LinkExtractorSeoSections() {
                   <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                  {faq.a}
+                  {faq.content}
                 </div>
               </details>
             ))}
