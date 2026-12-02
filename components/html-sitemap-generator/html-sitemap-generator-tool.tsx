@@ -349,13 +349,13 @@ export default function HtmlSitemapGeneratorTool() {
           <div className="mx-auto mb-8 max-w-2xl text-center">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
               <Sparkles className="h-3 w-3" />
-              Real crawl · 5 layouts · 4 themes · 5 export formats · 100% Free
+              Real crawl · 5 layouts · 4 themes · 5 export formats · Free
             </div>
             <h1 className="font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               HTML Sitemap Generator
             </h1>
             <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">
-              Generate a beautiful, customizable HTML sitemap from any URL. <strong>Crawls up to 100 pages</strong>, categorizes automatically, and exports as standalone HTML, Markdown, or JSON — with live preview, theme picker, and instant copy.
+              Generate an HTML sitemap page from any public URL. The tool <strong>crawls up to 100 pages</strong>, groups them by section and exports standalone HTML, an HTML snippet, Markdown, JSON or plain text, with a live preview and theme picker.
             </p>
           </div>
 
@@ -481,7 +481,7 @@ export default function HtmlSitemapGeneratorTool() {
             </button>
 
             <p className="mt-3 text-center text-[11px] text-muted-foreground">
-              30–60 seconds · We respect robots.txt · No data stored
+              Public URLs only · Server-side fetching · Review pages before publishing
             </p>
           </div>
         </div>
@@ -501,7 +501,7 @@ export default function HtmlSitemapGeneratorTool() {
             </div>
           </div>
           <h2 className="font-heading text-xl font-bold text-foreground">Generating your sitemap…</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Crawling and extracting metadata · 30–60 seconds</p>
+          <p className="mt-1 text-sm text-muted-foreground">Crawling and extracting metadata</p>
           <div className="mt-8 space-y-3 text-left">
             {GENERATE_STEPS.map((step, i) => {
               const Icon = step.icon
