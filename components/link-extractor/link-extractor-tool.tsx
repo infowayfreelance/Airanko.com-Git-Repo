@@ -1080,7 +1080,7 @@ export default function LinkExtractorTool() {
               },
               {
                 title: 'Export Everything',
-                desc: 'Download the full link inventory as CSV, TXT, or JSON — including source pages and occurrences.',
+                desc: 'Download CSV or JSON with source pages and occurrence counts, or export a TXT list of URLs.',
                 icon: Download,
               },
             ].map((item) => {
