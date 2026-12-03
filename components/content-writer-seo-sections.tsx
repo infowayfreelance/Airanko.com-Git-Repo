@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   PenLine,
   SlidersHorizontal,
@@ -14,8 +15,6 @@ import {
   BookOpen,
   Clock,
   Target,
-  X,
-  Check,
   ChevronDown,
 } from 'lucide-react'
 
@@ -32,19 +31,19 @@ const steps = [
     icon: SlidersHorizontal,
     step: '02',
     title: 'Set Your Preferences',
-    desc: 'Choose your content type, tone, format, and target audience. Control length, reading level, and brand voice in one place.',
+    desc: 'Choose your content type, tone, format, and target audience. Control length, audience and brand voice in one place.',
   },
   {
     icon: ShieldCheck,
     step: '03',
     title: 'Add E-E-A-T Signals',
-    desc: 'Define your experience, expertise, and author credentials. The AI uses this to build trust signals Google\'s quality raters look for.',
+    desc: 'Define your experience, expertise and author credentials. The draft uses this to show who is writing and why they know the subject.',
   },
   {
     icon: Rocket,
     step: '04',
     title: 'Generate & Publish',
-    desc: 'Get a complete, publishing-ready article with FAQ schema, AI Overview hooks, and a pre-publish SEO checklist — download or copy instantly.',
+    desc: 'Get a structured draft with an FAQ section, draft FAQ markup and a suggested pre-publish checklist — copy or download it.',
   },
 ]
 
@@ -53,136 +52,124 @@ const steps = [
 const features = [
   {
     icon: Star,
-    title: 'E-E-A-T Optimization',
-    desc: 'Automatically embeds Experience, Expertise, Authoritativeness, and Trust signals — the exact criteria Google\'s quality raters use to evaluate content.',
+    title: 'Experience & Author Details',
+    desc: 'The brief asks for your experience and credentials so the draft can mention them; you add the real proof.',
   },
   {
     icon: Brain,
-    title: 'AI Overviews / SGE Ready',
-    desc: 'Content is structured with citation hooks and direct-answer formatting so Google\'s AI Overviews are more likely to pull and feature your content.',
+    title: 'Direct-Answer Structure',
+    desc: 'Clear headings and short answers near the top of each section, so readers find what they came for.',
   },
   {
     icon: HelpCircle,
-    title: 'FAQ Schema Generator',
-    desc: 'Automatically generates FAQ sections in structured schema markup — boosting your chances of winning rich results and People Also Ask boxes.',
+    title: 'FAQ Section & Markup',
+    desc: 'Generates an FAQ section and draft FAQPage markup. Check that the markup matches the visible questions before publishing.',
   },
   {
     icon: CheckSquare,
-    title: 'Helpful Content System Aligned',
-    desc: 'Every article is scored against Google\'s Helpful Content criteria — ensuring your content is written for people first, not just search engines.',
+    title: 'People-First Brief',
+    desc: 'The steps ask who the article is for and what they need, so the draft answers a real question.',
   },
   {
     icon: FileText,
     title: 'Tone & Format Control',
-    desc: 'Choose from 10+ content types and customize tone, length, and reading level. One tool for blog posts, landing pages, product reviews, and more.',
+    desc: 'Choose from 10 content types and customise tone, length and audience. One tool for blog posts, landing pages, product reviews and more.',
   },
   {
     icon: ListChecks,
     title: 'Pre-Publish SEO Checklist',
-    desc: 'Get a complete publishing checklist with every article — covering keyword placement, meta tags, internal linking, and readability before you hit publish.',
+    desc: 'Get AI-suggested publishing actions, such as adding author details, verifying facts and replacing placeholder images. Check keyword placement, meta tags, links and readability yourself.',
   },
 ]
 
 // ─── Why Quality Content Matters ─────────────────────────────────────────────
 
 const benefitPoints = [
-  { icon: TrendingUp, text: 'Rank higher with E-E-A-T signals baked into every article' },
-  { icon: Star, text: 'Get cited in AI Overviews and featured snippets' },
-  { icon: Target, text: 'Match search intent precisely for every content type' },
-  { icon: BookOpen, text: 'Build topical authority faster with structured, expert content' },
-  { icon: Clock, text: 'Save hours — go from keyword to publish-ready article in minutes' },
+  { icon: TrendingUp, text: 'A clear structure for every content type' },
+  { icon: Star, text: 'Room for your experience and author details' },
+  { icon: Target, text: 'An FAQ section to check against its markup' },
+  { icon: BookOpen, text: 'A checklist before you publish' },
+  { icon: Clock, text: 'A first draft to edit, fact-check and build on' },
 ]
 
-// ─── Comparison ──────────────────────────────────────────────────────────────
-
-const comparisonRows: {
-  feature: string
-  airanko: boolean | string
-  jasper: boolean | string
-  copyai: boolean | string
-}[] = [
-  { feature: 'Free to use', airanko: true, jasper: 'Paid only', copyai: 'Paid only' },
-  { feature: 'No signup required', airanko: true, jasper: false, copyai: false },
-  { feature: 'E-E-A-T optimization', airanko: true, jasper: false, copyai: false },
-  { feature: 'AI Overviews hooks', airanko: true, jasper: false, copyai: false },
-  { feature: 'FAQ schema generator', airanko: true, jasper: false, copyai: false },
-  { feature: 'Helpful Content aligned', airanko: true, jasper: 'Partial', copyai: 'Partial' },
-  { feature: 'Pre-publish SEO checklist', airanko: true, jasper: false, copyai: false },
-  { feature: '10+ content types', airanko: true, jasper: true, copyai: true },
-  { feature: 'Tone & format control', airanko: true, jasper: true, copyai: true },
-  { feature: 'Google 2025 spam policy aligned', airanko: true, jasper: false, copyai: false },
-  { feature: 'No watermark', airanko: true, jasper: false, copyai: 'Paid only' },
-  { feature: 'Works on all devices', airanko: true, jasper: true, copyai: true },
+export const writerFaqs = [
+  {
+    "q": "What is Ai Ranko's AI Content Writer?",
+    "a": "A free, browser-based tool that turns a topic and keyword into a structured draft: headings, body copy, an FAQ section with FAQPage markup and an AI-suggested pre-publish SEO checklist. You choose the content type, audience, tone and length, then edit the draft before you publish."
+  },
+  {
+    "q": "Is the AI Content Writer free to use?",
+    "a": "Yes, it is free. You can generate and copy a full article as a guest without an account, subscription or card. No daily generation counter or limit is implemented in this tool’s code; hosting and service limits can still apply."
+  },
+  {
+    "q": "How is this different from a general AI chat tool?",
+    "a": "You don't have to write a prompt. The four steps (topic, audience, experience and details) collect what a good brief needs, and the output comes back as a structured article with headings, an FAQ section, FAQPage markup and a suggested pre-publish checklist, rather than a block of text."
+  },
+  {
+    "q": "What types of content can I generate?",
+    "a": "Blog posts, in-depth guides, how-to tutorials, listicles, comparison articles, product reviews, service pages, landing page copy, pillar pages and news updates."
+  },
+  {
+    "q": "Will content from this tool rank on Google?",
+    "a": "No tool can promise rankings. Google says it rewards original, helpful, people-first content however it is produced (Google Search Central: Google Search and AI-generated content). Use the draft as a starting point, add your own experience and facts, and check it against the pre-publish checklist."
+  },
+  {
+    "q": "What is E-E-A-T and why does it matter?",
+    "a": "E-E-A-T stands for experience, expertise, authoritativeness and trustworthiness. Google uses it to describe what helpful, reliable content looks like (Creating helpful, reliable, people-first content). The tool asks for your experience and credentials so the draft can mention them, but the real proof — your examples, results and photos — has to come from you."
+  },
+  {
+    "q": "Can this tool help me appear in AI Overviews?",
+    "a": "It structures drafts with clear headings and direct answers, which helps readers and search features alike. Google says the same SEO best practices apply to its AI features, with no special optimisation required (Google Search Central: AI features and your website)."
+  },
+  {
+    "q": "Do I need any SEO knowledge to use this tool?",
+    "a": "No. The steps ask for your topic, primary keyword, audience and format. The AI supplies suggested pre-publish actions, such as adding author details, verifying facts and replacing placeholder image URLs. It does not automatically verify your published page’s keyword placement, meta tags, links or readability. Review those yourself before publishing."
+  },
+  {
+    "q": "How long does it take to generate an article?",
+    "a": "Generation time varies with article length and service response. The code does not provide a measured typical completion time. Allow time to fill in the four steps, wait for the draft and review it before publishing."
+  },
+  {
+    "q": "Does the generated content have any watermark or restrictions?",
+    "a": "There is no watermark added to the copied or downloaded draft. Usage is subject to the Terms and Conditions: they prohibit unlawful or infringing use and require prior written consent to resell or commercially redistribute the tools or their output. Review and verify generated text before using it; do not assume unrestricted usage rights."
+  },
+  {
+    "q": "Does Google penalise AI-generated content?",
+    "a": "Not for being AI-generated. Google's guidance focuses on the quality of content rather than how it is produced (Google Search Central). What breaks its rules is publishing many pages mainly to manipulate rankings, which its spam policies call scaled content abuse (Google spam policies)."
+  },
+  {
+    "q": "Should I edit the article before I publish it?",
+    "a": "Yes. Check every fact, figure and name, add your own examples and photos, cut anything that doesn't help the reader, and make sure the page answers the question in the title. The footer note on this page says the same: always fact-check and add your real expertise before publishing."
+  },
+  {
+    "q": "Will the FAQ markup give me FAQ rich results?",
+    "a": "Probably not on its own. Since August 2023, Google shows FAQ rich results mainly for well-known, authoritative government and health websites (Google Search Central: changes to HowTo and FAQ rich results). The FAQ section is still useful for readers, so keep it if it answers real questions."
+  },
+  {
+    "q": "Can I use it to improve a page I've already written?",
+    "a": "For an existing page, use the Content Optimizer instead. Then check your title and description with the meta title and description pixel generator and our guide to writing meta titles and descriptions."
+  }
 ]
 
-function ComparisonCell({ value }: { value: boolean | string }) {
-  if (value === true) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-          <Check className="h-3.5 w-3.5 text-primary" />
-        </span>
-      </span>
-    )
-  }
-  if (value === false) {
-    return (
-      <span className="inline-flex items-center justify-center">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
-          <X className="h-3.5 w-3.5 text-muted-foreground" />
-        </span>
-      </span>
-    )
-  }
-  return (
-    <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{value}</span>
-  )
+const answerLinks: Record<string, string> = {
+  "Google Search Central: Google Search and AI-generated content": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content",
+  "Creating helpful, reliable, people-first content": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+  "Google Search Central: AI features and your website": "https://developers.google.com/search/docs/appearance/ai-features",
+  "Google Search Central: changes to HowTo and FAQ rich results": "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
+  "Google Search Central": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content",
+  "Google spam policies": "https://developers.google.com/search/docs/essentials/spam-policies",
+  "Content Optimizer": "/tools/content-optimizer",
+  "meta title and description pixel generator": "/tools/meta-title-description-pixel-generator",
+  "writing meta titles and descriptions": "/blog/how-to-write-meta-titles-and-descriptions",
+  "Terms and Conditions": "/terms-and-conditions"
 }
 
-// ─── FAQ ─────────────────────────────────────────────────────────────────────
-
-const faqs = [
-  {
-    q: "What is Ai Ranko's AI Content Writer?",
-    a: "Ai Ranko's AI Content Writer is a free, browser-based tool that generates complete, SEO-optimized articles. It is built around Google's 2025 E-E-A-T framework, Helpful Content System, and AI Overviews optimization — so every article is ready to rank from day one.",
-  },
-  {
-    q: 'Is the AI Content Writer free to use?',
-    a: 'Yes, completely free. No subscription, no credit card, and no signup required. Just enter your topic, set your preferences, and generate a fully optimized article instantly.',
-  },
-  {
-    q: 'How is this different from ChatGPT or other AI writers?',
-    a: "Most AI writers just generate text. Ai Ranko's content writer generates ranking-ready content — with E-E-A-T signals, FAQ schema, AI Overview hooks, and a pre-publish SEO checklist built into every article automatically.",
-  },
-  {
-    q: 'What types of content can I generate?',
-    a: 'You can generate Blog Posts, In-Depth Guides, How-To Tutorials, Listicles, Comparison Articles, Product Reviews, Service Pages, Landing Pages, Pillar Pages, and News Updates — all from one tool.',
-  },
-  {
-    q: 'Will this content rank on Google in 2025?',
-    a: "Every article is scored against Google's Helpful Content System, E-E-A-T criteria, and 2024 spam policies. Content is structured for people first and search engines second — which is exactly what Google rewards in 2025.",
-  },
-  {
-    q: 'What is E-E-A-T and why does it matter?',
-    a: "E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness. It is the framework Google's quality raters use to evaluate content quality. Without E-E-A-T signals, even well-written content struggles to rank on competitive keywords.",
-  },
-  {
-    q: 'Can this tool help me get featured in AI Overviews?',
-    a: "Yes. Every article is structured with direct-answer formatting and citation hooks — the two key elements that increase your chances of being pulled and featured in Google's AI Overviews results.",
-  },
-  {
-    q: 'Do I need any SEO knowledge to use this tool?',
-    a: 'No. The tool handles keyword placement, E-E-A-T signals, FAQ schema, and the SEO checklist automatically. Even complete beginners can generate and publish ranking-ready content without any prior SEO experience.',
-  },
-  {
-    q: 'How long does it take to generate an article?',
-    a: 'Most articles are generated within seconds. You fill in four simple steps — Topic, Audience, E-E-A-T, and Details — and the tool delivers a complete, publish-ready article instantly.',
-  },
-  {
-    q: 'Does the generated content have any watermark or restrictions?',
-    a: 'No watermark, no usage restrictions. The content you generate is yours — copy it, edit it, publish it anywhere without any limitations.',
-  },
-]
+function FaqAnswer({ text }: { text: string }) {
+  return <>{text.split(/(Google Search Central: Google Search and AI-generated content|Google Search Central: changes to HowTo and FAQ rich results|Google Search Central: AI features and your website|Creating helpful, reliable, people-first content|Google Search Central|Google spam policies|Content Optimizer|meta title and description pixel generator|writing meta titles and descriptions|Terms and Conditions)/g).map((part, i) => {
+    const href = answerLinks[part]
+    return href ? <a key={i} href={href} className="text-primary hover:underline" {...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener' } : {})}>{part}</a> : part
+  })}</>
+}
 
 export default function ContentWriterSeoSections() {
   return (
@@ -196,7 +183,7 @@ export default function ContentWriterSeoSections() {
               How It Works
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              Four simple steps to research, write, optimize, and publish SEO content that ranks.
+              Four simple steps from topic to a structured first draft.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -232,7 +219,7 @@ export default function ContentWriterSeoSections() {
               Key Features
             </h2>
             <p className="mt-2 text-muted-foreground text-pretty">
-              Everything you need to write, optimize, and publish content Google ranks and AI Overviews cite.
+              What you get with every draft.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -263,14 +250,14 @@ export default function ContentWriterSeoSections() {
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-                Why Quality Content Is Your #1 Ranking Signal
+                Why Quality Matters More Than How Content Is Made
               </h2>
               <div className="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 <p>
-                  Google&apos;s 2024 core updates made one thing clear — thin, generic, AI-spun content gets demoted. Only content that demonstrates real experience and genuine helpfulness earns top rankings.
+                  Google says its focus is on the quality of content rather than how it is produced (<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" target="_blank" rel="noopener" className="text-primary hover:underline">Google Search Central</a>). Thin pages published at scale to manipulate rankings break its spam policies, whoever writes them (<a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener" className="text-primary hover:underline">Google spam policies</a>).
                 </p>
                 <p>
-                  Every article this tool generates is built around Google&apos;s Helpful Content System, E-E-A-T framework, and spam policies. It&apos;s not just AI writing — it&apos;s AI writing with ranking strategy built in.
+                  This tool gives you a structured, people-first draft. Your experience, your facts and your edits are what make it worth ranking.
                 </p>
               </div>
             </div>
@@ -294,51 +281,47 @@ export default function ContentWriterSeoSections() {
         </div>
       </section>
 
-      {/* ── Comparison ── */}
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">A Simple Workflow for AI-Assisted SEO Articles</h2>
+          <ol className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <li><strong>1. Pick one question</strong> your reader has and one primary keyword.</li>
+            <li><strong>2. Generate a draft</strong> with the right content type and audience.</li>
+            <li><strong>3. Edit for experience:</strong> add what you&apos;ve seen, done or tested, and remove anything generic.</li>
+            <li><strong>4. Fact-check</strong> every claim against a source you trust.</li>
+            <li><strong>5. Write the title and description</strong> with the <Link href="/tools/meta-title-description-pixel-generator" className="text-primary hover:underline">meta title and description pixel generator</Link>; see <Link href="/blog/how-to-write-meta-titles-and-descriptions" className="text-primary hover:underline">how to write meta titles and descriptions</Link>.</li>
+            <li><strong>6. Improve older pages</strong> with the <Link href="/tools/content-optimizer" className="text-primary hover:underline">Content Optimizer</Link> rather than writing them again from scratch.</li>
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Writer and Editor Responsibilities ── */}
       <section className="border-t border-border bg-card px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <div className="mb-10 text-center">
-            <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-              How We Compare
-            </h2>
-            <p className="mt-2 text-muted-foreground text-pretty">
-              See why Ai Ranko&apos;s content writer outperforms the rest.
-            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">What the Writer Does, and What&apos;s Still Up to You</h2>
+            <p className="mt-2 text-muted-foreground text-pretty">Use the draft as a starting point and review it before publishing.</p>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
             <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-background">
-                  <th className="px-5 py-4 text-left font-heading font-semibold text-foreground w-2/5">
-                    Feature
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-primary w-1/5">
-                    AI Ranko
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    Jasper.ai
-                  </th>
-                  <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">
-                    Copy.ai
-                  </th>
-                </tr>
-              </thead>
+              <thead><tr className="border-b border-border bg-background">
+                <th className="px-5 py-4 text-left font-heading font-semibold text-foreground w-2/5">Step</th>
+                <th className="px-5 py-4 text-center font-heading font-semibold text-primary w-1/5">The AI Content Writer</th>
+                <th className="px-5 py-4 text-center font-heading font-semibold text-muted-foreground w-1/5">You</th>
+              </tr></thead>
               <tbody>
-                {comparisonRows.map((row, i) => (
-                  <tr
-                    key={row.feature}
-                    className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-card' : 'bg-background'}`}
-                  >
-                    <td className="px-5 py-3.5 font-medium text-foreground">{row.feature}</td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.airanko} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.jasper} />
-                    </td>
-                    <td className="px-5 py-3.5 text-center">
-                      <ComparisonCell value={row.copyai} />
-                    </td>
+                {[
+                  ['Brief', 'Collects topic, keyword, audience, format, tone and length', 'Choose a topic you know and a keyword people search for'],
+                  ['Structure', 'Builds headings, intro and direct answers', 'Check the order matches what your reader needs first'],
+                  ['Experience', 'Makes room for your experience and credentials', 'Add real examples, results, photos and quotes'],
+                  ['Facts', 'Writes a first draft', 'Check every fact, figure, date and name'],
+                  ['FAQ', 'Writes an FAQ section with draft FAQPage markup', 'Keep questions people really ask and check the markup matches'],
+                  ['Publishing', 'Gives suggested pre-publish actions', 'Write the title and meta, add internal links, publish'],
+                ].map(([step, writer, you], i) => (
+                  <tr key={step} className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-card' : 'bg-background'}`}>
+                    <td className="px-5 py-3.5 font-medium text-foreground">{step}</td>
+                    <td className="px-5 py-3.5 text-center">{writer}</td>
+                    <td className="px-5 py-3.5 text-center">{you}</td>
                   </tr>
                 ))}
               </tbody>
@@ -351,21 +334,15 @@ export default function ContentWriterSeoSections() {
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 className="font-heading text-2xl font-bold text-foreground text-balance sm:text-3xl">
-            The Smartest Way to Write, Optimize &amp; Publish SEO Content
+            From Keyword to First Draft in Your Browser
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              Whether you need a quick <strong className="text-foreground">AI content writer</strong> to draft a blog post, or want to build a full SEO article with schema markup and E-E-A-T signals, Ai Ranko handles it all in one place. No prompts to engineer, no plugins to install — just publishing-ready content directly in your browser.
+              Whether you need a quick <strong className="text-foreground">AI content writer</strong> to draft a blog post, or want to build a full SEO article with schema markup and experience details, Ai Ranko gives you a structured first draft in one place. No prompts to engineer, no plugins to install — just a structured draft in your browser, ready for your edits.
             </p>
-            <p>
-              Google&apos;s 2025 updates changed the game. With Ai Ranko, you can generate <strong className="text-foreground">E-E-A-T optimized content</strong> in minutes — with trust signals, author expertise, and experience markers built in automatically. Better signals mean better rankings, and better rankings mean more organic traffic.
-            </p>
-            <p>
-              Need to target AI Overviews and featured snippets? Our content engine structures every article with direct-answer formatting and citation hooks — so Google&apos;s AI is more likely to pull your content and surface it at the top of search results.
-            </p>
-            <p>
-              Unlike generic AI article generators, everything here is built around Google&apos;s Helpful Content System and 2024 spam policies. Your content is written for real people first — and optimized for search engines second. That&apos;s the only strategy that works in 2025 and beyond.
-            </p>
+            <p>Add your experience and author details in step 3, and the draft will make room for them — the proof still comes from you.</p>
+            <p>Each draft uses clear headings and direct answers, which helps readers and is consistent with Google&apos;s guidance for its AI features (<a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener" className="text-primary hover:underline">Google Search Central</a>).</p>
+            <p>Write for real people first; use the suggested checklist as a reminder, then check keyword placement, meta tags, internal links and readability yourself.</p>
           </div>
         </div>
       </section>
@@ -382,7 +359,7 @@ export default function ContentWriterSeoSections() {
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            {faqs.map((faq, i) => (
+            {writerFaqs.map((faq, i) => (
               <details
                 key={i}
                 className="group rounded-2xl border border-border bg-background shadow-sm"
@@ -392,7 +369,7 @@ export default function ContentWriterSeoSections() {
                   <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                  {faq.a}
+                  <FaqAnswer text={faq.a} />
                 </div>
               </details>
             ))}

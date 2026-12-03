@@ -224,16 +224,14 @@ export default function ContentWriterTool() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                 </span>
-                Tuned for Google&apos;s 2025 core, spam &amp; AI Overview updates
+                Built around Google&apos;s people-first content guidance
               </div>
               <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-                Write content Google actually wants to rank
+                Free AI Content Writer for SEO Articles
               </h1>
+              <p className="mt-2 text-xs font-medium text-muted-foreground">Write content Google actually wants to rank</p>
               <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Generate complete, SEO-optimized articles with E-E-A-T signals,
-                AI Overview hooks, FAQ schema, and a publishing-ready
-                checklist — built around Google&apos;s latest Helpful Content
-                System and spam policies.
+                Turn a topic and keyword into a structured draft with headings, an FAQ section and a pre-publish SEO checklist. Then add your own experience and facts before you publish.
               </p>
             </div>
 
@@ -285,8 +283,8 @@ function GoogleUpdatesBanner() {
     },
     {
       icon: Brain,
-      label: 'AI Overviews / SGE',
-      detail: 'Optimized for citation lifts',
+      label: 'AI Overviews',
+      detail: 'Standard SEO best practices apply',
     },
   ]
   return (
@@ -300,8 +298,7 @@ function GoogleUpdatesBanner() {
             Built around Google&apos;s latest guidance
           </h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            Every piece is graded against the same criteria Google&apos;s
-            quality raters and ranking systems use.
+            The steps and checklist follow Google&apos;s public guidance on helpful content and spam.
           </p>
         </div>
       </div>
@@ -419,8 +416,7 @@ function WizardCard({
             Writing your content
           </h3>
           <p className="mt-2 max-w-md text-pretty text-muted-foreground">
-            Optimizing for E-E-A-T, helpful content signals, AI Overview
-            citation lifts, and schema markup. This usually takes 30-90 seconds.
+            Preparing your structured draft, FAQ markup and suggested checklist. Generation time varies with length and service response.
           </p>
         </div>
       )}
@@ -596,8 +592,7 @@ function Step2({
           Who is reading it?
         </h2>
         <p className="mt-1 text-muted-foreground">
-          Voice, length, and audience drive how Google&apos;s helpfulness
-          system grades the result.
+          Choose a voice, length and audience that fit your reader. These preferences guide the draft.
         </p>
       </div>
 
@@ -714,9 +709,7 @@ function Step3({
           E-E-A-T signals
         </h2>
         <p className="mt-1 text-muted-foreground">
-          Google&apos;s December 2022 update added <em>Experience</em> as the
-          fourth pillar. The more first-hand context you provide, the more
-          ranking signal we can bake in.
+          Add your own first-hand experience and author details so the draft can reflect what you know.
         </p>
       </div>
 
@@ -724,11 +717,7 @@ function Step3({
         <div className="flex items-start gap-3">
           <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Why this matters:</strong> The
-            March 2024 spam update + Helpful Content System penalize
-            content that lacks demonstrated expertise. Even a few specific
-            details — when you started, what you tested, common mistakes you&apos;ve
-            seen — dramatically improve ranking.
+            <strong className="text-foreground">Why this matters:</strong> Real details — what you tested, what happened and what you learnt — help readers judge the information. Check that the draft reflects your experience accurately.
           </p>
         </div>
       </div>
@@ -747,7 +736,7 @@ function Step3({
           }
         />
         <p className="mt-1.5 text-xs text-muted-foreground">
-          Adds verifiable expertise and authoritativeness signals.
+          Add credentials you can verify and are comfortable publishing.
         </p>
       </div>
 
@@ -1375,8 +1364,7 @@ function SnippetSection({ content }: { content: GeneratedContent }) {
               Featured snippet / AI Overview answer
             </h3>
             <p className="text-sm text-muted-foreground">
-              Written to be lifted verbatim by Google AI Overviews and the
-              traditional Featured Snippet box. Format:{' '}
+              A suggested direct answer for readers. Search appearances are not promised. Format:{' '}
               <Badge variant="secondary" className="ml-1">
                 {content.featuredSnippet.format}
               </Badge>
@@ -1505,8 +1493,7 @@ function EeatSection({ content }: { content: GeneratedContent }) {
               E-E-A-T overall score
             </h3>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              Graded the way Google&apos;s quality raters and ranking systems
-              do (post-Dec 2022 update).
+              An AI-generated self-assessment for review, not a score from Google or an independent quality test.
             </p>
           </div>
           <div className="flex items-baseline gap-2">
@@ -1692,8 +1679,7 @@ function AioSection({ content }: { content: GeneratedContent }) {
           <Sparkles className="h-5 w-5 text-primary" /> AI Overviews / SGE optimization
         </h3>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Specific patterns that win citation lifts in Google&apos;s AI
-          Overviews, Perplexity, and ChatGPT-style answer surfaces.
+          AI-suggested structure and wording for review. These suggestions do not promise citations or search appearances.
         </p>
       </div>
 
@@ -1967,8 +1953,7 @@ function ChecklistSection({ content }: { content: GeneratedContent }) {
         <ListChecks className="h-5 w-5 text-primary" /> Pre-publish checklist
       </h3>
       <p className="mt-0.5 text-sm text-muted-foreground">
-        Do these before hitting publish. Each item directly maps to a Google
-        ranking or quality signal.
+        Review these AI-suggested actions before publishing. They are reminders, not automatic checks of your published page.
       </p>
       <ul className="mt-5 space-y-2">
         {content.publishingChecklist.map((item, i) => (
